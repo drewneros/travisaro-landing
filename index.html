@@ -2780,6 +2780,7 @@
             <div style="flex:1;">
               <p style="font-size: 14px;font-weight: 600;color:#ffc832;margin:0;">Founder's Lifetime Deal</p>
               <p style="font-size: 12px;color:var(--text-secondary);margin:2px 0 0;">One payment, no subscription</p>
+              <p id="ltd-ends" style="font-size:13px;font-weight:600;color:#ffc832;margin:2px 0 0;">Ends 14 February 2027</p>
             </div>
           </div>
           <p style="font-size: 40px;font-weight:500;color:var(--text-primary);letter-spacing:-1px;margin:0 0 4px;"><sup style="font-size: 18px;vertical-align:super;">$</sup>149 <span style="font-size: 14px;color:var(--text-secondary);font-weight:400;">one-time</span></p>
@@ -4493,5 +4494,17 @@
       if (document.readyState === 'complete') start(); else addEventListener('load', start);
     })();
   </script>
+<script>
+/* Founder's Lifetime ends at the end of 14 February 2027, UTC. A real date:
+   after it the card is hidden. Never move it later. */
+(function () {
+  var wrap = document.querySelector('.ltd-wrap'), line = document.getElementById('ltd-ends');
+  if (!wrap || !line) return;
+  var now = new Date();
+  if (now.getTime() > Date.UTC(2027, 1, 14, 23, 59, 59)) { wrap.style.display = 'none'; return; }
+  var days = Math.round((Date.UTC(2027, 1, 14) - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / 86400000);
+  line.textContent = 'Ends 14 February 2027, ' + (days === 0 ? 'last day' : days === 1 ? '1 day left' : days + ' days left');
+})();
+</script>
 </body>
 </html>
