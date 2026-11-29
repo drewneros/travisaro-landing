@@ -2303,7 +2303,7 @@
       </p>
       <div class="hero-ctas">
         <div class="store-buttons">
-          <a href="https://apps.apple.com/ae/app/travisaro-visa-day-tracker/id6792807642" class="store-btn apple" target="_blank" rel="noopener">
+          <a href="https://apps.apple.com/app/id6792807642" class="store-btn apple" target="_blank" rel="noopener">
             <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
             <span class="store-text">
               <span class="store-label">Download on the</span>
@@ -2755,7 +2755,7 @@
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Passport comparison</li>
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Visa news feed</li>
           </ul>
-          <a href="https://online.travisaro.app/pricing?utm_source=landing&amp;utm_campaign=traveler" id="premium-cta" class="pricing-btn gradient">Choose Traveler</a>
+          <a href="https://apps.apple.com/app/id6792807642" id="premium-cta" class="pricing-btn gradient">Get Traveler in the app</a>
         </div>
         <div class="pricing-card free reveal reveal-delay-3">
           <div class="pricing-tier">Pro</div>
@@ -2768,7 +2768,7 @@
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> CSV import</li>
             <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Export travel history</li>
           </ul>
-          <a href="https://online.travisaro.app/pricing?utm_source=landing&amp;utm_campaign=pro" id="pro-cta" class="pricing-btn outline">Choose Pro</a>
+          <a href="https://apps.apple.com/app/id6792807642" id="pro-cta" class="pricing-btn outline">Get Pro in the app</a>
         </div>
       </div>
 
@@ -2789,7 +2789,8 @@
             <li style="display:flex;align-items:center;gap:12px;font-size: 14px;color:var(--text-primary);"><span style="color:#ffc832;font-weight: 600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> New Pro features as they ship</li>
             <li style="display:flex;align-items:center;gap:12px;font-size: 14px;color:var(--text-primary);"><span style="color:#ffc832;font-weight: 600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Pay once, never pay again</li>
           </ul>
-          <a href="https://online.travisaro.app/signup?plan=lifetime&amp;utm_source=landing&amp;utm_campaign=lifetime" style="display:block;text-align:center;padding:16px;border-radius:12px;background:linear-gradient(135deg,#ffc832,#ff8c00);color:#000;font-size: 16px;font-weight: 600;text-decoration:none;transition:opacity 0.2s;">Get Lifetime Access: $149</a>
+          <a href="https://apps.apple.com/app/id6792807642" style="display:block;text-align:center;padding:16px;border-radius:12px;background:linear-gradient(135deg,#ffc832,#ff8c00);color:#000;font-size: 16px;font-weight: 600;text-decoration:none;transition:opacity 0.2s;">Get Lifetime in the app: $149</a>
+<p style="text-align:center;font-size:14px;line-height:1.5;color:var(--text-secondary);margin:16px 0 0;">Paid plans are bought in the iPhone app. Sign in with the same account and your plan works on the web too.</p>
         </div>
       </div>
     </div>
@@ -3566,8 +3567,6 @@
       const proDescEl = document.getElementById('pro-desc');
       const monthlyLabel = document.getElementById('toggle-monthly-label');
       const annualLabel = document.getElementById('toggle-annual-label');
-      const cta = document.getElementById('premium-cta');
-      const proCta = document.getElementById('pro-cta');
 
       knob.style.transform = isAnnual ? 'translateX(20px)' : 'translateX(0)';
       if (isAnnual) {
@@ -3581,8 +3580,6 @@
         monthlyLabel.style.fontWeight = '400';
         annualLabel.style.color = 'var(--text-primary)';
         annualLabel.style.fontWeight = '500';
-        cta.href = 'https://online.travisaro.app/pricing?plan=annual&utm_source=landing&utm_campaign=traveler';
-        proCta.href = 'https://online.travisaro.app/pricing?plan=annual&utm_source=landing&utm_campaign=pro';
       } else {
         priceEl.textContent = '11.99';
         periodEl.textContent = '/ month';
@@ -3594,8 +3591,6 @@
         monthlyLabel.style.fontWeight = '500';
         annualLabel.style.color = 'var(--text-secondary)';
         annualLabel.style.fontWeight = '400';
-        cta.href = 'https://online.travisaro.app/pricing?plan=monthly&utm_source=landing&utm_campaign=traveler';
-        proCta.href = 'https://online.travisaro.app/pricing?plan=monthly&utm_source=landing&utm_campaign=pro';
       }
     }
 
