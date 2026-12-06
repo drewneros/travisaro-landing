@@ -242,6 +242,7 @@
     }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 72px; } /* fixed nav is 58px tall */
     h1, h2, h3 { text-wrap: balance; }
     p, li { text-wrap: pretty; }
 
@@ -2218,7 +2219,7 @@
     .review-form-title { font-size: 24px; font-weight: 600; color: var(--text-primary, #fff); margin-bottom: 6px; }
     .review-form-sub { font-size: 14px; color: var(--text-secondary, #a0a8b8); margin-bottom: 28px; }
     .star-rating { display: flex; gap: 6px; margin-top: 8px; }
-    .star-btn { background: none; border: none; font-size: 28px; color: rgba(255,255,255,0.2); cursor: pointer; transition: color 0.15s, transform 0.15s; padding: 0; }
+    .star-btn { min-width: 44px; min-height: 44px; background: none; border: none; font-size: 28px; color: rgba(255,255,255,0.2); cursor: pointer; transition: color 0.15s, transform 0.15s; padding: 0; }
     .star-btn:hover, .star-btn.active { color: #FBBF24; transform: scale(1.2); }
     .rv-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
     .rv-form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -2254,7 +2255,7 @@
   <!-- NAV -->
   <nav>
     <a href="#" class="nav-logo">
-      <img src="logo.png" alt="Travisaro" />
+      <img src="logo.png" width="128" height="128" alt="Travisaro" />
       <span>Travisaro</span>
     </a>
     <ul class="nav-links">
@@ -2960,7 +2961,8 @@
             <label>Your review</label>
             <textarea id="rv-text" placeholder="What did Travisaro help you with?"></textarea>
           </div>
-          <button class="rv-submit-btn" onclick="submitReview()">Submit Review →</button>
+          <p id="rv-error" role="alert" style="display:none;font-size:14px;color:#ff8a8a;margin:0 0 10px;"></p>
+          <button class="rv-submit-btn" id="rv-submit" onclick="submitReview()">Submit Review →</button>
           <p style="font-size: 12px;color:var(--text-secondary,#a0a8b8);margin-top:12px;">Reviews are displayed publicly. We don't edit them.</p>
         </div>
         <div class="rv-success" id="rv-success">
@@ -3000,7 +3002,7 @@
   <footer>
     <div class="footer-inner">
       <a href="#" class="footer-logo">
-        <img src="logo.png" alt="Travisaro" />
+        <img src="logo.png" width="128" height="128" alt="Travisaro" />
         <span>Travisaro</span>
       </a>
       <span class="footer-copy">© 2026 Travisaro. All rights reserved.</span>
@@ -3587,10 +3589,16 @@
       });
     }
     async function submitReview() {
+      const btn = document.getElementById('rv-submit');
+      const err = document.getElementById('rv-error');
+      const showErr = function (m) { err.textContent = m; err.style.display = 'block'; btn.textContent = 'Try again →'; };
+      if (btn.disabled) return;
       const name = document.getElementById('rv-name').value.trim();
       const text = document.getElementById('rv-text').value.trim();
       const role = document.getElementById('rv-role').value.trim();
-      if (!name || !text) { alert('Name and review are required.'); return; }
+      err.style.display = 'none';
+      if (!name || !text) { showErr('Name and review are required.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending...';
       try {
         const res = await fetch('https://online.travisaro.app/api/submit-review', {
           method: 'POST',
@@ -3602,12 +3610,19 @@
           document.getElementById('rv-form-body').style.display = 'none';
           document.getElementById('rv-success').style.display = 'block';
         } else {
-          alert(data.error || 'Something went wrong, try again.');
+          showErr(data.error || 'Something went wrong. Try again.');
         }
       } catch (e) {
-        alert('Could not submit, please try again.');
+        showErr('Could not send. Check your connection and try again.');
+      } finally {
+        btn.disabled = false;
       }
     }
+    ['rv-name', 'rv-role'].forEach(function (id) {
+      document.getElementById(id).addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); submitReview(); }
+      });
+    });
 
     /* ── IG IN-APP BROWSER: real store links get silently swallowed, show manual escape instead ── */
     function isInstagramBrowser() {
