@@ -3174,7 +3174,31 @@
         const globe = new ThreeGlobe()
           .showAtmosphere(true)
           .atmosphereColor('#4da6ff')
-          .atmosphereAltitude(0.18);
+          .atmosphereAltitude(0.18)
+          /* Countries where users hold a visa (live DB, 7 Dec 2026), minus the
+             4 already pinned above. Plain dots, no names: there is no handle
+             to show for these. They sit on the sphere, so they turn with it
+             and hide behind it without any per-frame work. */
+          .pointsData([
+            { lat: 25.20, lng:  55.27 }, // United Arab Emirates
+            { lat: 52.37, lng:   4.90 }, // Netherlands
+            { lat: 19.43, lng: -99.13 }, // Mexico
+            { lat: 38.72, lng:  -9.14 }, // Portugal
+            { lat: 44.43, lng:  26.10 }, // Romania
+            { lat: -33.92, lng: 18.42 }, // South Africa
+            { lat: 37.57, lng: 126.98 }, // South Korea
+            { lat: 40.42, lng:  -3.70 }, // Spain
+            { lat: 13.76, lng: 100.50 }, // Thailand
+            { lat: -33.87, lng: 151.21 }, // Australia
+            { lat: 40.71, lng: -74.01 }, // United States
+            { lat: 31.23, lng: 121.47 }, // China
+            { lat: 19.08, lng:  72.88 }, // India
+            { lat: 35.68, lng: 139.69 }, // Japan
+          ])
+          .pointColor(() => '#b8ffd9')
+          .pointAltitude(0.02)
+          .pointRadius(0.9)
+          .pointResolution(16);
 
         /* Day/night terminator. The normal is taken into world space so the
            sun stays fixed while the planet turns through it. smoothstep gives
