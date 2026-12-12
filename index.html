@@ -4,20 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8PFZJXCFJZ"></script>
+  <!-- Google Analytics: NOT loaded until the visitor accepts (banner at the bottom of the page). -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // No consent banner on this page, so Analytics runs with storage denied:
-    // it sets no cookies and sends cookieless visit pings only.
     gtag('consent', 'default', {
       analytics_storage: 'denied', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
-    gtag('js', new Date());
-
-    gtag('config', 'G-8PFZJXCFJZ');
+    // Called only after "Accept": loads gtag.js, then turns analytics storage on.
+    function loadAnalytics() {
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8PFZJXCFJZ';
+      document.head.appendChild(s);
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      gtag('js', new Date());
+      gtag('config', 'G-8PFZJXCFJZ');
+    }
   </script>
 
   <title>Travisaro: Visa Tracker for Digital Nomads. Never Overstay by Accident</title>
@@ -4503,5 +4509,35 @@
   line.textContent = 'Ends 14 February 2027, ' + (days === 0 ? 'last day' : days === 1 ? '1 day left' : days + ' days left');
 })();
 </script>
+
+  <!-- Cookie consent banner (same storage key as the app: trav_cookie_consent) -->
+  <div id="cookie-banner" role="dialog" aria-label="Cookie notice" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(9,13,24,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,0.1);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -1px 24px rgba(0,0,0,0.3);font-family:inherit;">
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;">
+      <p style="margin:0;font-size:14px;line-height:1.45;color:#c9d3e3;flex:1;min-width:220px;">
+        We use optional analytics cookies to count visits, only if you accept. No advertising cookies.
+        <a href="https://online.travisaro.app/terms#cookie-notice" style="color:#e9c46a;">Learn more</a>
+      </p>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button type="button" id="cookie-decline" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#c9d3e3;padding:11px 16px;border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap;">Necessary only</button>
+        <button type="button" id="cookie-accept" style="background:#fff;border:none;color:#0b1220;padding:11px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'trav_cookie_consent';
+      var bar = document.getElementById('cookie-banner');
+      function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      if (stored() === 'accepted') { loadAnalytics(); }
+      else if (!stored()) { bar.style.display = 'block'; }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        save('accepted'); bar.style.display = 'none'; loadAnalytics();
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        save('necessary'); bar.style.display = 'none';
+      });
+    })();
+  </script>
 </body>
 </html>
