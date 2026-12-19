@@ -30,6 +30,8 @@
   <meta name="description" content="Travisaro is a visa day tracker for digital nomads. Track Schengen days, multiple passports and every visa deadline. Free to start." />
   <meta name="keywords" content="visa tracker, schengen day tracker, digital nomad visa app, overstay prevention, visa expiry tracker, 90/180 rule calculator, schengen calculator" />
   <link rel="canonical" href="https://travisaro.app/" />
+  <link rel="preload" href="fonts/Satoshi-Regular.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="fonts/NeueMontreal-Bold.otf" as="font" type="font/otf" crossorigin />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0a0f1e" />
   <meta name="author" content="Travisaro" />
@@ -183,48 +185,56 @@
     @font-face {
       font-family: 'Neue Montreal';
       src: url('fonts/NeueMontreal-Light.otf') format('opentype');
+      font-display: swap;
       font-weight: 400;
       font-style: normal;
     }
     @font-face {
       font-family: 'Neue Montreal';
       src: url('fonts/NeueMontreal-Regular.otf') format('opentype');
+      font-display: swap;
       font-weight: 400;
       font-style: normal;
     }
     @font-face {
       font-family: 'Neue Montreal';
       src: url('fonts/NeueMontreal-Medium.otf') format('opentype');
+      font-display: swap;
       font-weight: 500;
       font-style: normal;
     }
     @font-face {
       font-family: 'Neue Montreal';
       src: url('fonts/NeueMontreal-Bold.otf') format('opentype');
+      font-display: swap;
       font-weight: 600;
       font-style: normal;
     }
     @font-face {
       font-family: 'Satoshi';
       src: url('fonts/Satoshi-Light.otf') format('opentype');
+      font-display: swap;
       font-weight: 400;
       font-style: normal;
     }
     @font-face {
       font-family: 'Satoshi';
       src: url('fonts/Satoshi-Regular.otf') format('opentype');
+      font-display: swap;
       font-weight: 400;
       font-style: normal;
     }
     @font-face {
       font-family: 'Satoshi';
       src: url('fonts/Satoshi-Medium.otf') format('opentype');
+      font-display: swap;
       font-weight: 500;
       font-style: normal;
     }
     @font-face {
       font-family: 'Satoshi';
       src: url('fonts/Satoshi-Bold.otf') format('opentype');
+      font-display: swap;
       font-weight: 600;
       font-style: normal;
     }
@@ -2252,6 +2262,36 @@
   </style>
 </head>
 <body>
+  <!-- Cookie consent banner (same storage key as the app: trav_cookie_consent) -->
+  <div id="cookie-banner" role="dialog" aria-label="Cookie notice" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(9,13,24,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,0.1);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -1px 24px rgba(0,0,0,0.3);font-family:inherit;">
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;">
+      <p style="margin:0;font-size:14px;line-height:1.45;color:#c9d3e3;flex:1;min-width:220px;">
+        We use optional analytics cookies to count visits, only if you accept. No advertising cookies.
+        <a href="https://online.travisaro.app/terms#cookie-notice" style="color:#e9c46a;">Learn more</a>
+      </p>
+      <div style="display:flex;gap:8px;flex-shrink:0;">
+        <button type="button" id="cookie-decline" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#c9d3e3;padding:11px 16px;border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap;">Necessary only</button>
+        <button type="button" id="cookie-accept" style="background:#fff;border:none;color:#0b1220;padding:11px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = 'trav_cookie_consent';
+      var bar = document.getElementById('cookie-banner');
+      function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      if (stored() === 'accepted') { loadAnalytics(); }
+      else if (!stored()) { bar.style.display = 'block'; }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        save('accepted'); bar.style.display = 'none'; loadAnalytics();
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        save('necessary'); bar.style.display = 'none';
+      });
+    })();
+  </script>
+
 
   <!-- STAR CANVAS -->
   <canvas id="stars-canvas"></canvas>
@@ -3153,7 +3193,18 @@
       }
       addEventListener('scroll', onScroll, { passive: true });
       addEventListener('resize', onScroll);
-      maybeBoot();
+      /* Start after the page has painted and gone idle, so the three.js
+         download and texture decode never compete with the hero text for
+         the main thread (Lighthouse mobile LCP was 11.6 s). */
+      function startWhenIdle() {
+        const go = () => requestAnimationFrame(maybeBoot);
+        const afterLoad = () => ('requestIdleCallback' in window
+          ? requestIdleCallback(go, { timeout: 4000 })
+          : setTimeout(go, 2000));
+        if (document.readyState === 'complete') afterLoad();
+        else addEventListener('load', afterLoad, { once: true });
+      }
+      startWhenIdle();
 
       async function boot() {
         const [THREE, ThreeGlobeMod] = await Promise.all([
@@ -4510,34 +4561,5 @@
 })();
 </script>
 
-  <!-- Cookie consent banner (same storage key as the app: trav_cookie_consent) -->
-  <div id="cookie-banner" role="dialog" aria-label="Cookie notice" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9998;background:rgba(9,13,24,0.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,0.1);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -1px 24px rgba(0,0,0,0.3);font-family:inherit;">
-    <div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;">
-      <p style="margin:0;font-size:14px;line-height:1.45;color:#c9d3e3;flex:1;min-width:220px;">
-        We use optional analytics cookies to count visits, only if you accept. No advertising cookies.
-        <a href="https://online.travisaro.app/terms#cookie-notice" style="color:#e9c46a;">Learn more</a>
-      </p>
-      <div style="display:flex;gap:8px;flex-shrink:0;">
-        <button type="button" id="cookie-decline" style="background:transparent;border:1px solid rgba(255,255,255,0.3);color:#c9d3e3;padding:11px 16px;border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap;">Necessary only</button>
-        <button type="button" id="cookie-accept" style="background:#fff;border:none;color:#0b1220;padding:11px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Accept</button>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var KEY = 'trav_cookie_consent';
-      var bar = document.getElementById('cookie-banner');
-      function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-      function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-      if (stored() === 'accepted') { loadAnalytics(); }
-      else if (!stored()) { bar.style.display = 'block'; }
-      document.getElementById('cookie-accept').addEventListener('click', function () {
-        save('accepted'); bar.style.display = 'none'; loadAnalytics();
-      });
-      document.getElementById('cookie-decline').addEventListener('click', function () {
-        save('necessary'); bar.style.display = 'none';
-      });
-    })();
-  </script>
 </body>
 </html>
