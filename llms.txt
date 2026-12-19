@@ -1,0 +1,12 @@
+# Travisaro
+
+> Travisaro is a visa day tracker for digital nomads and long-stay travellers. It counts Schengen 90/180 days, tracks every visa and passport, and shows tax-residency days per country. Available as an iPhone app and on the web.
+
+## Key pages
+- [Home](https://travisaro.app/): what Travisaro does, features, pricing and FAQ
+- [Free Schengen 90/180 calculator](https://online.travisaro.app/schengen-calculator): no signup needed
+- [Web app](https://online.travisaro.app): sign up and start tracking
+- [iPhone app](https://apps.apple.com/app/id6792807642): Travisaro: Visa Day Tracker on the App Store
+
+## Contact
+- hello@travisaro.app
