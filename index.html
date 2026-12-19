@@ -3242,26 +3242,45 @@
              4 already pinned above. Plain dots, no names: there is no handle
              to show for these. They sit on the sphere, so they turn with it
              and hide behind it without any per-frame work. */
-          .pointsData([
-            { lat: 25.20, lng:  55.27 }, // United Arab Emirates
-            { lat: 52.37, lng:   4.90 }, // Netherlands
-            { lat: 19.43, lng: -99.13 }, // Mexico
-            { lat: 38.72, lng:  -9.14 }, // Portugal
-            { lat: 44.43, lng:  26.10 }, // Romania
-            { lat: -33.92, lng: 18.42 }, // South Africa
-            { lat: 37.57, lng: 126.98 }, // South Korea
-            { lat: 40.42, lng:  -3.70 }, // Spain
-            { lat: 13.76, lng: 100.50 }, // Thailand
-            { lat: -33.87, lng: 151.21 }, // Australia
-            { lat: 40.71, lng: -74.01 }, // United States
-            { lat: 31.23, lng: 121.47 }, // China
-            { lat: 19.08, lng:  72.88 }, // India
-            { lat: 35.68, lng: 139.69 }, // Japan
+          /* Soft green lights, not 3D studs: each one is a camera-facing
+             sprite with a radial glow, added to the scene so it glows and
+             hides behind the planet like a real light. */
+          .customLayerData([
+            { lat: 25.20, lng:  55.27 }, { lat: 52.37, lng:   4.90 },
+            { lat: 19.43, lng: -99.13 }, { lat: 38.72, lng:  -9.14 },
+            { lat: 44.43, lng:  26.10 }, { lat: -33.92, lng: 18.42 },
+            { lat: 37.57, lng: 126.98 }, { lat: 40.42, lng:  -3.70 },
+            { lat: 13.76, lng: 100.50 }, { lat: -33.87, lng: 151.21 },
+            { lat: 40.71, lng: -74.01 }, { lat: 31.23, lng: 121.47 },
+            { lat: 19.08, lng:  72.88 }, { lat: 35.68, lng: 139.69 },
           ])
-          .pointColor(() => '#b8ffd9')
-          .pointAltitude(0.02)
-          .pointRadius(0.9)
-          .pointResolution(16);
+          .customThreeObject(() => {
+            const c = document.createElement('canvas');
+            c.width = c.height = 64;
+            const g = c.getContext('2d');
+            const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+            gr.addColorStop(0, 'rgba(235,255,240,1)');
+            gr.addColorStop(0.18, 'rgba(90,255,150,0.95)');
+            gr.addColorStop(0.5, 'rgba(40,220,110,0.35)');
+            gr.addColorStop(1, 'rgba(40,220,110,0)');
+            g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+            const tex = new THREE.CanvasTexture(c);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+              map: tex, transparent: true, depthWrite: false,
+              blending: THREE.AdditiveBlending,
+            }));
+            sp.scale.set(7, 7, 1);
+            return sp;
+          })
+          .customThreeObjectUpdate((obj, d) => {
+            // Same maths as three-globe's getCoords (radius 100), done inline
+            // so this callback never touches `globe` before it exists.
+            const phi = (90 - d.lat) * Math.PI / 180;
+            const theta = (90 - d.lng) * Math.PI / 180;
+            const r = 100 * 1.012;
+            obj.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+          });
 
         /* Day/night terminator. The normal is taken into world space so the
            sun stays fixed while the planet turns through it. smoothstep gives
