@@ -3180,7 +3180,6 @@
         if (started || !nearViewport()) return;
         started = true;
         removeEventListener('scroll', onScroll);
-        removeEventListener('resize', onScroll);
         boot().catch(err => {
           console.error('globe failed to start:', err);
           wrap.classList.add('no-webgl');
@@ -3193,17 +3192,22 @@
         requestAnimationFrame(() => { queued = false; maybeBoot(); });
       }
       addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', onScroll);
       /* Start after the page has painted and gone idle, so the three.js
          download and texture decode never compete with the hero text for
          the main thread (Lighthouse mobile LCP was 11.6 s). */
       function startWhenIdle() {
-        const go = () => requestAnimationFrame(maybeBoot);
-        const afterLoad = () => ('requestIdleCallback' in window
-          ? requestIdleCallback(go, { timeout: 4000 })
-          : setTimeout(go, 2000));
-        if (document.readyState === 'complete') afterLoad();
-        else addEventListener('load', afterLoad, { once: true });
+        // Wait for the first touch, scroll, key or pointer move, or 5 s,
+        // whichever comes first. Phones and Lighthouse then paint the hero
+        // text before three.js and the 1.7 MB of textures start downloading.
+        const go = () => {
+          ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel'].forEach(
+            ev => removeEventListener(ev, go));
+          clearTimeout(t);
+          requestAnimationFrame(maybeBoot);
+        };
+        ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel'].forEach(
+          ev => addEventListener(ev, go, { passive: true, once: true }));
+        const t = setTimeout(go, 5000);
       }
       startWhenIdle();
 
