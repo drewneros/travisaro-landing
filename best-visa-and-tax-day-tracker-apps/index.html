@@ -23,8 +23,6 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/Satoshi-Regular.otf" as="font" type="font/otf" crossorigin />
   <link rel="preload" href="/fonts/NeueMontreal-Bold.otf" as="font" type="font/otf" crossorigin />
-  <link rel="preload" href="/css/main.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="/css/main.min.css" /></noscript>
   <style>
     @font-face{font-family:Neue Montreal;src:url(/fonts/NeueMontreal-Bold.otf) format("opentype");font-display:swap;font-weight:600;font-style:normal}
     @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Regular.otf) format("opentype");font-display:swap;font-weight:400;font-style:normal}
@@ -32,6 +30,7 @@
     @font-face{font-family:Satoshi;src:url(/fonts/Satoshi-Bold.otf) format("opentype");font-display:swap;font-weight:600;font-style:normal}
     *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
     :root{--bg-deep:#0a0f1e;--text-primary:#e8edf5;--text-secondary:#8899aa}
+    html{scroll-behavior:smooth}body{overflow-x:clip}
     h1,h2,h3{text-wrap:balance}
     p,li{text-wrap:pretty}
     h1,h2,h3,h4,h5,h6{font-family:Neue Montreal,system-ui,sans-serif}
