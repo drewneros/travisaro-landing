@@ -7,10 +7,11 @@
 - [Free Schengen 90/180 calculator](https://online.travisaro.app/schengen-calculator): no signup needed
 - [Web app](https://online.travisaro.app): sign up and start tracking
 - [iPhone app](https://apps.apple.com/app/id6792807642): Travisaro: Visa Day Tracker on the App Store
-
-## Contact
-- hello@travisaro.app
 - [Cheaper alternatives to StayWise](https://travisaro.app/cheaper-schengen-trackers/): free and low-cost day trackers, sorted by price
 - [Best visa and tax day tracker apps](https://travisaro.app/best-visa-and-tax-day-tracker-apps/): nine day trackers compared by price, platform and focus
 - [Flamingo and iReside alternatives](https://travisaro.app/flamingo-ireside-alternatives/): six alternatives compared
 - [Travisaro vs Days Monitor](https://travisaro.app/travisaro-vs-days-monitor/): Side-by-side on price, passports, tax days and platform.
+- [How to track your days in each country](https://travisaro.app/how-to-track-days-in-each-country/): visa, Schengen and tax day counting, step by step
+
+## Contact
+- hello@travisaro.app
