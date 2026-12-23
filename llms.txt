@@ -13,6 +13,8 @@
 - [Travisaro vs Days Monitor](https://travisaro.app/travisaro-vs-days-monitor/): Side-by-side on price, passports, tax days and platform.
 - [Travisaro vs Bounded](https://travisaro.app/travisaro-vs-bounded/): price, platform, passports and tax days
 - [Travisaro vs Country Days Tracker](https://travisaro.app/travisaro-vs-country-days-tracker/): automatic counting compared with visa tracking
+- [Travisaro vs iReside](https://travisaro.app/travisaro-vs-ireside/): coverage, visas, passports and price
+- [Travisaro vs Tax Days](https://travisaro.app/travisaro-vs-tax-days/): tax day coverage compared with visa tracking
 - [How to track your days in each country](https://travisaro.app/how-to-track-days-in-each-country/): visa, Schengen and tax day counting, step by step
 - [Apps for visa days and the Schengen 90/180 rule](https://travisaro.app/schengen-90-180-tracker-apps/): which tracker fits which need
 - [Check a flight before you book](https://travisaro.app/check-schengen-days-before-you-book/): see if new dates fit the 90/180 rule
