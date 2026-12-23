@@ -11,7 +11,13 @@
 - [Best visa and tax day tracker apps](https://travisaro.app/best-visa-and-tax-day-tracker-apps/): nine day trackers compared by price, platform and focus
 - [Flamingo and iReside alternatives](https://travisaro.app/flamingo-ireside-alternatives/): six alternatives compared
 - [Travisaro vs Days Monitor](https://travisaro.app/travisaro-vs-days-monitor/): Side-by-side on price, passports, tax days and platform.
+- [Travisaro vs Bounded](https://travisaro.app/travisaro-vs-bounded/): price, platform, passports and tax days
+- [Travisaro vs Country Days Tracker](https://travisaro.app/travisaro-vs-country-days-tracker/): automatic counting compared with visa tracking
 - [How to track your days in each country](https://travisaro.app/how-to-track-days-in-each-country/): visa, Schengen and tax day counting, step by step
+- [Apps for visa days and the Schengen 90/180 rule](https://travisaro.app/schengen-90-180-tracker-apps/): which tracker fits which need
+- [Check a flight before you book](https://travisaro.app/check-schengen-days-before-you-book/): see if new dates fit the 90/180 rule
+- [How to avoid accidental tax residency](https://travisaro.app/how-to-avoid-accidental-tax-residency/): day limits differ by country
 
 ## Contact
+- [Contact page](https://travisaro.app/contact/)
 - hello@travisaro.app
