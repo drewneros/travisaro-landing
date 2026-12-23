@@ -20,6 +20,7 @@
 - [Alerts before a visa day limit](https://travisaro.app/apps-that-alert-before-visa-day-limit/): when reminders are sent
 - [Day tracking for US expats](https://travisaro.app/us-expat-day-tracking/): the 330 day test and host country limits
 - [How many days can I stay?](https://travisaro.app/how-many-days-can-i-stay/): visa, Schengen and tax limits
+- [Florida snowbirds: counting days](https://travisaro.app/snowbirds-florida-day-count/): New York and Canadian rules
 - [How to track your days in each country](https://travisaro.app/how-to-track-days-in-each-country/): visa, Schengen and tax day counting, step by step
 - [Apps for visa days and the Schengen 90/180 rule](https://travisaro.app/schengen-90-180-tracker-apps/): which tracker fits which need
 - [Check a flight before you book](https://travisaro.app/check-schengen-days-before-you-book/): see if new dates fit the 90/180 rule
