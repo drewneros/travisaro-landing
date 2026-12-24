@@ -39,7 +39,9 @@
     .cmp{max-width:820px;margin:0 auto;padding:24px 20px 64px;color:var(--text-secondary,#a0a8b8);line-height:1.7;font-size:16px}
     .cmp h1{font-size:clamp(28px,5vw,40px);line-height:1.15;color:var(--text-primary,#fff);margin-bottom:16px}
     .cmp h2{font-size:24px;color:var(--text-primary,#fff);margin:40px 0 12px}
-    .cmp a{color:#4f8ef7}
+    .cmp a{color:#b7cff7;text-decoration-color:rgba(183,207,247,.4);text-underline-offset:3px}
+    :root{color-scheme:dark}
+    .cmp a:focus-visible,.cmp summary:focus-visible{outline:2px solid #b7cff7;outline-offset:3px}
     .cmp table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
     .cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
     .cmp th{color:var(--text-primary,#fff)}
@@ -50,6 +52,16 @@
     .cmp h2,.cmp h3{line-height:1.3}
     .cmp a.brand{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--text-primary);text-decoration:none;font-size:16px;font-weight:500;letter-spacing:-.2px}
     .cmp a.brand img{width:32px;height:32px;border-radius:9px}
+    .cmp .qa details{border-bottom:1px solid rgba(255,255,255,.08)}
+    .cmp .qa summary{cursor:pointer;list-style:none;min-height:56px;align-items:center;padding:8px 0;display:flex;justify-content:space-between;gap:16px;color:var(--text-primary);font-weight:600}
+    .cmp .qa summary::-webkit-details-marker{display:none}
+    .cmp .qa summary::after{content:"+";color:var(--text-secondary);font-weight:400}
+    .cmp .qa details[open] summary::after{content:"\2212"}
+    .cmp .qa p{margin:0 0 16px}
+    .cmp ul.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+    .cmp ul.cards li{margin:0}
+    .cmp ul.cards a{display:block;height:100%;padding:12px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.04);color:var(--text-primary);text-decoration:none}
+    .cmp ul.cards a:hover{border-color:#b7cff7}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the cheapest way to track Schengen days?","acceptedAnswer":{"@type":"Answer","text":"A free calculator or a spreadsheet. For saved trips and reminders, the Travisaro Free plan costs nothing."}},{"@type":"Question","name":"Is there a free alternative to StayWise?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Travisaro Free plan, Nomad Tracker and DaysAbroad all have a free way to start."}},{"@type":"Question","name":"Is Travisaro cheaper than StayWise?","acceptedAnswer":{"@type":"Answer","text":"The Free plan is free. Travisaro Traveler at $99 a year costs more than the yearly prices StayWise lists, $34.99 and $49.99."}}]}</script>
 </head>
@@ -91,7 +103,6 @@
       <li>You travel often and want the lowest price: start with a free tier, or a yearly plan near $20.</li>
       <li>You hold more than one passport, or you need visa days and tax days in one place: try the <a href="/">Travisaro Free plan</a> first.</li>
     </ul><p>Guide: <a href="/how-to-track-days-in-each-country/">how to track your days in each country</a>.</p>
-<h2 id="faq">Common questions</h2><h3>What is the cheapest way to track Schengen days?</h3><p>A free calculator or a spreadsheet. For saved trips and reminders, the Travisaro Free plan costs nothing.</p><h3>Is there a free alternative to StayWise?</h3><p>Yes. The Travisaro Free plan, Nomad Tracker and DaysAbroad all have a free way to start.</p><h3>Is Travisaro cheaper than StayWise?</h3><p>The Free plan is free. Travisaro Traveler at $99 a year costs more than the yearly prices StayWise lists, $34.99 and $49.99.</p>
-<h2 id="related">Related guides</h2><ul><li><a href="/travisaro-vs-staywise/">Travisaro vs StayWise</a></li><li><a href="/schengen-90-180-tracker-apps/">Apps for visa days and the 90/180 rule</a></li><li><a href="/travisaro-vs-days-monitor/">Travisaro vs Days Monitor</a></li><li><a href="/check-schengen-days-before-you-book/">Check a flight before you book</a></li></ul>
+<h2 id="faq">Common questions</h2><div class="qa"><details><summary>What is the cheapest way to track Schengen days?</summary><p>A free calculator or a spreadsheet. For saved trips and reminders, the Travisaro Free plan costs nothing.</p></details><details><summary>Is there a free alternative to StayWise?</summary><p>Yes. The Travisaro Free plan, Nomad Tracker and DaysAbroad all have a free way to start.</p></details><details><summary>Is Travisaro cheaper than StayWise?</summary><p>The Free plan is free. Travisaro Traveler at $99 a year costs more than the yearly prices StayWise lists, $34.99 and $49.99.</p></details></div><h2 id="related">Related guides</h2><ul class="cards"><li><a href="/travisaro-vs-staywise/">Travisaro vs StayWise</a></li><li><a href="/schengen-90-180-tracker-apps/">Apps for visa days and the 90/180 rule</a></li><li><a href="/travisaro-vs-days-monitor/">Travisaro vs Days Monitor</a></li><li><a href="/check-schengen-days-before-you-book/">Check a flight before you book</a></li><li><a href="/guides/">All guides and comparisons</a></li></ul>
 <p class="note">Travisaro is a record-keeping and calculation tool. It is not immigration or tax advice.</p></main></body>
 </html>

@@ -28,6 +28,8 @@
 - [Check a flight before you book](https://travisaro.app/check-schengen-days-before-you-book/): see if new dates fit the 90/180 rule
 - [How to avoid accidental tax residency](https://travisaro.app/how-to-avoid-accidental-tax-residency/): day limits differ by country
 
+- [All guides and comparisons](https://travisaro.app/guides/)
+
 ## Contact
 - [Contact page](https://travisaro.app/contact/)
 - hello@travisaro.app
