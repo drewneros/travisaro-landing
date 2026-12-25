@@ -17,6 +17,7 @@
 - [Travisaro vs Tax Days](https://travisaro.app/travisaro-vs-tax-days/): tax day coverage compared with visa tracking
 - [Travisaro vs Flamingo](https://travisaro.app/travisaro-vs-flamingo/): automatic location tracking compared with visa tracking
 - [Travisaro vs StayWise](https://travisaro.app/travisaro-vs-staywise/): price, alerts, passports and export
+- [Travisaro vs Schengen Simple](https://travisaro.app/travisaro-vs-schengensimple/): Schengen-only tracking compared with visa and tax days
 - [Visa overstay risk for remote workers](https://travisaro.app/visa-overstay-risk-remote-workers/): leave-by dates, reminders and trip checks
 - [Apps that scan stamps and boarding passes](https://travisaro.app/apps-that-scan-passport-stamps-and-boarding-passes/): how scanning fills in your trips
 - [Alerts before a visa day limit](https://travisaro.app/apps-that-alert-before-visa-day-limit/): when reminders are sent
